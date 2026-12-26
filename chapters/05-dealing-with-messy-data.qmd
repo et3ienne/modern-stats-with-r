@@ -76,3 +76,24 @@ cummin(airquality$Temp)
 # What is the longest run of days with temperatures above 80 in the airquality dataset?
 runs <- rle(airquality$Temp > 80)
 runs$lengths[runs$values == TRUE]
+
+##C 5.4 Categorical Data and Factors
+this is a different data type than character, and is useful when converting categorical data into tables.
+
+This is achieved with the factor() function. the levels of catagorical data can then be checked with levels() and manipulated:
+
+smoke2 <- factor(smoke, levels = c("Never", "Occasionally", "Regularly", "Heavy"), ordered = TRUE)
+
+Other uses include addNA(), droplevels(), and checking relative to original data, e.g original[which(is.na(new))]
+
+#Excercise 5.5
+Shows the process of adding names to categories. 
+
+airquality$TempCat <- cut(airquality$Temp,
+                          breaks = c(50, 70, 90, 110))
+Next, we change the levels’ names:
+levels(airquality$TempCat) <- c("Mild", "Moderate", "Hot")
+Finally, we combine the last two levels:
+levels(airquality$TempCat)[2:3] <- "Hot"
+
+
