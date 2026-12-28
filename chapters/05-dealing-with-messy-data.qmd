@@ -96,4 +96,45 @@ levels(airquality$TempCat) <- c("Mild", "Moderate", "Hot")
 Finally, we combine the last two levels:
 levels(airquality$TempCat)[2:3] <- "Hot"
 
+## 5.5.3 Regular Expressions
+grep = indices of the strings containing the pattern
+grepl = logical vector with TRUE at indices matching the pattern
+
+this is useful for looking for words or strings within a subset, e.g grep("alex", data)
+To directly display use data[grep("food", data)]
+# email exmaples
+grep(".+@.+[.].+", contacts$Address)
+grep(".+@.+\\..+", contacts$Address)
+grep("[[:graph:]]+@[[:graph:]]+[.][[:alpha:]]+", contacts$Address)
+grep("[[:alnum:]._-]+@[[:alnum:]._-]+[.][[:alpha:]]+",
+     contacts$Address)
+     
+# patterns
+[[:lower:]] matches lowercase letters,
+[[:upper:]] matches UPPERCASE letters,
+[[:alpha:]] matches both lowercase and UPPERCASE letters,
+[[:digit:]] matches digits: 0 1 2 3 4 5 6 7 8 9,
+[[:alnum:]] matches alphanumeric characters (alphabetic characters and digits),
+[[:punct:]] matches punctuation characters: ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ { | } ~`,
+[[:space:]] matches space characters: space, tab, newline, and so on,
+[[:graph:]] matches letters, digits, and punctuation characters,
+[[:print:]] matches letters, digits, punctuation characters, and space characters,
+. matches any character.
+
+All of these patterns can be combined with patterns describing a single character:
+
+gr[ea]y matches grey and gray (but not greay!),
+b[^o]g matches bag, beg, and similar strings, but not bog,
+[.]com matches .com.
+
+to look beyond specifics and for repittions or patterns:
+
+? means that the preceding pattern is matched at most once, i.e., 0 or 1 time,
+* means that the preceding pattern is matched 0 or more times,
++ means that the preceding pattern is matched at least once, i.e., 1 time or more,
+{n} means that the preceding pattern is matched exactly n times,
+{n,} means that the preceding pattern is matched at least n times, i.e., n times or more,
+{n,m} means that the preceding pattern is matched at least n times but not more than m times.
+
+
 
