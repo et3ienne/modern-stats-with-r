@@ -135,6 +135,15 @@ to look beyond specifics and for repittions or patterns:
 {n} means that the preceding pattern is matched exactly n times,
 {n,} means that the preceding pattern is matched at least n times, i.e., n times or more,
 {n,m} means that the preceding pattern is matched at least n times but not more than m times.
+() parentheses are used to denote a subset of an expression that should be evaluated separately. For example, colo|our matches colo or our while col(o|ou)r matches color or colour.
+^, when used outside of brackets [], means that the match should be found at the start of the string. For example, ^a matches strings beginning with a, but not "dad". The opposite of this is $, which matches only the end of the string
+
+## 5.5.5 Substitution
+replacements can be used with sub (first occurance) and gsub (all occurances).
+
+
+
+
 
 
 
