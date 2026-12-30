@@ -138,11 +138,42 @@ to look beyond specifics and for repittions or patterns:
 () parentheses are used to denote a subset of an expression that should be evaluated separately. For example, colo|our matches colo or our while col(o|ou)r matches color or colour.
 ^, when used outside of brackets [], means that the match should be found at the start of the string. For example, ^a matches strings beginning with a, but not "dad". The opposite of this is $, which matches only the end of the string
 
-## 5.5.5 Substitution
+## 5.5.4 Substitution
 replacements can be used with sub (first occurance) and gsub (all occurances).
 
+##5.5.5 Splitting strings
+case study: could extract user names from email addresses, i.e removing @__ part. 
+1. store addresses in a new vector and then split at the @ sign (strplit(data, "@"))
+2. this will produce a list. It can be easier to conver this to a matrix using unlist and matrix.
 
+#example
+emails <- contacts$Address[grepl(
+             "[[:alnum:]._-]+@[[:alnum:]._-]+[.][[:alpha:]]+",
+             contacts$Address)]
+emails_split <- strsplit(emails, "@")
+emails_split
 
+emails_split <- unlist(emails_split)
+
+# Store in a matrix with length(emails_split)/2 rows and 2 columns:
+emails_matrix <- matrix(emails_split,
+                        nrow = length(emails_split)/2,
+                        ncol = 2,
+                        byrow = TRUE)
+
+# Extract usernames:
+emails_matrix[,1]
+
+# another example is splitting values for new columns in a data frame. 
+# Split strings at the space between the numbers and the letters:
+Price_split <- strsplit(pricelist$Price, " ")
+Price_split <- unlist(Price_split)
+Price_matrix <- matrix(Price_split, nrow = length(Price_split)/4,
+                       ncol = 4, byrow = TRUE)
+
+# Add to the data frame:
+pricelist$PriceS <- as.numeric(Price_matrix[,1])
+pricelist$PriceD <- as.numeric(Price_matrix[,3])
 
 
 
